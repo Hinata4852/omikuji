@@ -1,0 +1,647 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M&M</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ivory: #f8f5ef;
+  --beige: #e9e0d3;
+  --brown: #655044;
+  --dark-brown: #3f3028;
+  --gold: #b59a70;
+  --white: #fffdf9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--dark-brown);
+  font-family: "Noto Serif JP", serif;
+  line-height: 1.9;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ヘッダー */
+header {
+  padding: 18px 20px;
+  text-align: center;
+  border-bottom: 1px solid #e5ddd1;
+  background: var(--ivory);
+}
+
+.header-logo {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 23px;
+  letter-spacing: 4px;
+  color: var(--brown);
+}
+
+/* メインビジュアル */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 590px;
+  overflow: hidden;
+  background: #b8aa9a;
+}
+
+.hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(30,20,15,0.05),
+    rgba(30,20,15,0.38)
+  );
+}
+
+.hero-content {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 55px;
+  text-align: center;
+  color: white;
+  padding: 20px;
+}
+
+.hero-small {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 17px;
+  letter-spacing: 5px;
+}
+
+.hero h1 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(43px, 8vw, 76px);
+  font-weight: 400;
+  letter-spacing: 5px;
+  line-height: 1.2;
+  margin: 12px 0;
+}
+
+.hero-subtitle {
+  font-size: 13px;
+  letter-spacing: 3px;
+}
+
+/* イントロ */
+.intro {
+  max-width: 720px;
+  margin: 75px auto 65px;
+  padding: 0 25px;
+  text-align: center;
+}
+
+.section-en {
+  font-family: "Cormorant Garamond", serif;
+  color: var(--gold);
+  font-size: 19px;
+  letter-spacing: 3px;
+}
+
+.intro h2 {
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  margin: 10px 0 20px;
+}
+
+.intro p {
+  font-size: 14px;
+  color: #77695e;
+}
+
+/* コンテンツ */
+.content {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 0 22px 90px;
+}
+
+.section {
+  background: var(--white);
+  padding: 48px 45px;
+  margin-bottom: 35px;
+  border: 1px solid #e8dfd2;
+  text-align: center;
+}
+
+.section-number {
+  font-family: "Cormorant Garamond", serif;
+  color: var(--gold);
+  font-size: 15px;
+  letter-spacing: 3px;
+}
+
+.section h2 {
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  margin: 5px 0 10px;
+}
+
+.section-description {
+  color: #82766b;
+  font-size: 13px;
+  margin-bottom: 30px;
+}
+
+/* ボタン */
+.main-button {
+  display: inline-block;
+  min-width: 220px;
+  padding: 13px 30px;
+  border: 1px solid var(--brown);
+  background: var(--brown);
+  color: white;
+  font-size: 14px;
+  letter-spacing: 2px;
+  transition: 0.25s;
+}
+
+.main-button:hover {
+  background: var(--dark-brown);
+}
+
+/* おみくじ結果 */
+.fortune-result {
+  display: none;
+  margin: 30px auto 0;
+  padding: 28px 15px;
+  max-width: 430px;
+  background: #f6f1e9;
+  border: 1px solid #d9c9b5;
+}
+
+.fortune-label {
+  font-family: "Cormorant Garamond", serif;
+  color: var(--gold);
+  letter-spacing: 3px;
+}
+
+.fortune-name {
+  font-size: 36px;
+  color: var(--brown);
+  margin: 5px 0;
+}
+
+.fortune-message {
+  font-size: 14px;
+  color: #716256;
+}
+
+/* クイズ */
+.quiz-question {
+  text-align: left;
+  padding: 22px 0;
+  border-bottom: 1px solid #e9e1d7;
+}
+
+.quiz-question:last-child {
+  border-bottom: none;
+}
+
+.question-number {
+  font-family: "Cormorant Garamond", serif;
+  color: var(--gold);
+  font-size: 16px;
+  letter-spacing: 2px;
+}
+
+.question-text {
+  font-size: 15px;
+  font-weight: 500;
+  margin: 5px 0 15px;
+}
+
+.choice {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+  padding: 12px 15px;
+  border: 1px solid #ded4c7;
+  background: #fffdf9;
+  color: var(--brown);
+  text-align: left;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+.choice:hover {
+  background: #f1e9dd;
+}
+
+.choice.selected {
+  background: var(--brown);
+  color: white;
+  border-color: var(--brown);
+}
+
+.quiz-submit {
+  margin-top: 25px;
+}
+
+.quiz-result {
+  display: none;
+  margin-top: 25px;
+  padding: 25px;
+  background: #f6f1e9;
+  border: 1px solid #d9c9b5;
+}
+
+.quiz-result h3 {
+  color: var(--brown);
+  font-size: 23px;
+  font-weight: 500;
+}
+
+.quiz-result p {
+  font-size: 14px;
+}
+
+/* フッター */
+footer {
+  background: #e9e0d3;
+  padding: 45px 20px;
+  text-align: center;
+  color: var(--brown);
+}
+
+.footer-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 28px;
+  letter-spacing: 4px;
+}
+
+footer p {
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+/* スマホ対応 */
+@media (max-width: 600px) {
+  .hero {
+    height: 480px;
+  }
+
+  .hero-content {
+    bottom: 35px;
+  }
+
+  .intro {
+    margin: 55px auto 45px;
+  }
+
+  .section {
+    padding: 35px 20px;
+  }
+
+  .section h2 {
+    font-size: 20px;
+  }
+
+  .content {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-logo">Wedding Day</div>
+</header>
+
+<!-- メイン写真 -->
+<section class="hero">
+  <!-- wedding-main.jpg を自分たちの写真に変更 -->
+  <img src="IMG_3580.JPG" alt="家族の記念写真">
+
+  <div class="hero-content">
+    <div class="hero-small">WELCOME TO OUR WEDDING</div>
+    <div class="hero-subtitle">A SPECIAL DAY WITH YOU</div>
+  </div>
+</section>
+
+<!-- はじめのメッセージ -->
+<section class="intro">
+  <div class="section-en">Thank you for coming</div>
+  <h2>本日は来てくれてありがと</h2>
+  <p>
+    今日は私たち家族にとって大切な日です。<br>
+    皆さまと一緒に楽しい時間を過ごせることを<br>
+    とても嬉しく思っています。
+  </p>
+  <p>
+    ぜひ、おみくじとクイズにも<br>
+    挑戦してみてください！
+  </p>
+</section>
+
+<main class="content">
+
+  <!-- おみくじ -->
+  <section class="section">
+    <div class="section-number">01 / FORTUNE</div>
+    <h2>オミュキュジ(おみくじ)</h2>
+    <p class="section-description">
+      今日のあなたの運勢は？
+    </p>
+
+    <button class="main-button" onclick="drawFortune()">
+      オミュキュジを引く
+    </button>
+
+    <div class="fortune-result" id="fortuneResult">
+      <div class="fortune-label">あなたの運勢は</div>
+      <div class="fortune-name" id="fortuneName"></div>
+      <div class="fortune-message" id="fortuneMessage"></div>
+    </div>
+  </section>
+
+  <!-- 新郎新婦クイズ -->
+  <section class="section">
+    <div class="section-number">02 / QUIZ</div>
+    <h2>チュイジュ（クイズ）</h2>
+    <p class="section-description">
+      新郎新婦にまつわる5つのチュイジュ！
+    </p>
+
+    <div id="quizArea"></div>
+
+    <button class="main-button quiz-submit" onclick="checkQuiz()">
+      答え合わせをする
+    </button>
+
+    <div class="quiz-result" id="quizResult">
+      <div class="section-en">Your Result</div>
+      <h3 id="quizScore"></h3>
+      <p id="quizMessage"></p>
+      <button class="main-button" onclick="resetQuiz()">
+        もう一度挑戦する
+      </button>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-title">Thank You</div>
+  <p>Thank you for sharing our special day.</p>
+  <p>With love, The Bride & Groom</p>
+</footer>
+
+<script>
+
+/* =========================
+   おみくじの設定
+========================= */
+
+const fortunes = [
+  {
+    name: "家族基地",
+    message: "あなたの居る場所が西上一家のように一日中笑いに包まれるでしょう！"
+  },
+  {
+    name: "瑞穂基地",
+    message: "あなたの居る場所が友達や知り合いと馬鹿騒ぎする一日になるでしょう！"
+  },
+  {
+    name: "皓麻基地",
+    message: "あなたの居る場所がゲームの中みたいに充実した一日になるでしょう！"
+  },
+  {
+    name: "塁樹基地",
+    message: "あなたの居る場所が元気いっぱいで賑やかな一日になるでしょう！"
+  },
+  {
+    name: "樹来基地",
+    message: "あなたの居る場所がみんなに愛される一日になるでしょう！"
+  },
+  {
+    name: "特別賞",
+    message: "今日は特別な日。思い出をたくさん作ってね！新郎新婦に特別賞の画面を見せるといいことがあるかも！"
+  }
+];
+
+const FORTUNE_KEY = "weddingFortune_v1";
+
+function showFortune(fortune) {
+  document.getElementById("fortuneName").textContent = fortune.name;
+  document.getElementById("fortuneMessage").textContent = fortune.message;
+  document.getElementById("fortuneResult").style.display = "block";
+}
+
+function drawFortune() {
+  const savedFortune = localStorage.getItem(FORTUNE_KEY);
+
+  if (savedFortune) {
+    showFortune(JSON.parse(savedFortune));
+    return;
+  }
+
+  const fortune = fortunes[
+    Math.floor(Math.random() * fortunes.length)
+  ];
+
+  localStorage.setItem(FORTUNE_KEY, JSON.stringify(fortune));
+  showFortune(fortune);
+}
+
+// 前に引いた結果があれば最初から表示
+window.addEventListener("DOMContentLoaded", () => {
+  const savedFortune = localStorage.getItem(FORTUNE_KEY);
+
+  if (savedFortune) {
+    showFortune(JSON.parse(savedFortune));
+  }
+
+  createQuiz();
+});
+
+
+/* =========================
+   新郎新婦クイズの設定
+   answer は 0 から数える
+========================= */
+
+const quizData = [
+  {
+    question: "新郎新婦の結婚記念日",
+    choices: [
+      "11月22日",
+      "8月20日",
+      "12月25日",
+      "7月23日",
+      "4月3日"
+    ],
+    answer: 1
+  },
+  {
+    question: "新郎の部活(中坊)",
+    choices: [
+      "サッカー",
+      "テニス",
+      "切りか部",
+      "バスケ",
+      "クリケット"
+    ],
+    answer: 3
+  },
+  {
+    question: "新婦の部活(中坊)",
+    choices: [
+      "茶道",
+      "花道",
+      "鼻セレ部",
+      "吹奏楽",
+      "日本舞踊"
+    ],
+    answer: 3
+  },
+  {
+    question: "新婦が好きなお酒は？",
+    choices: [
+      "ジャックダニエル",
+      "茉莉花",
+      "ブルームーン",
+      "カシオレ",
+      "全部！"
+    ],
+    answer: 1
+  },
+  {
+    question: "二人がこれから大切にしたいことは？",
+    choices: [
+      "毎日笑顔で過ごすこと",
+      "家族が元気で過ごせるようにすること",
+      "家族仲がずっと良いまま過ごせること",
+      "全部！"
+    ],
+    answer: 3
+  }
+];
+
+let selectedAnswers = [];
+
+function createQuiz() {
+  const quizArea = document.getElementById("quizArea");
+  quizArea.innerHTML = "";
+  selectedAnswers = [];
+
+  quizData.forEach((quiz, index) => {
+    const questionDiv = document.createElement("div");
+    questionDiv.className = "quiz-question";
+
+    const number = document.createElement("div");
+    number.className = "question-number";
+    number.textContent = "QUESTION " + String(index + 1).padStart(2, "0");
+
+    const questionText = document.createElement("div");
+    questionText.className = "question-text";
+    questionText.textContent = quiz.question;
+
+    questionDiv.appendChild(number);
+    questionDiv.appendChild(questionText);
+
+    quiz.choices.forEach((choice, choiceIndex) => {
+      const button = document.createElement("button");
+      button.className = "choice";
+      button.textContent = choice;
+
+      button.addEventListener("click", () => {
+        selectedAnswers[index] = choiceIndex;
+
+        questionDiv.querySelectorAll(".choice").forEach(btn => {
+          btn.classList.remove("selected");
+        });
+
+        button.classList.add("selected");
+      });
+
+      questionDiv.appendChild(button);
+    });
+
+    quizArea.appendChild(questionDiv);
+  });
+}
+
+function checkQuiz() {
+  if (selectedAnswers.length !== quizData.length ||
+      selectedAnswers.some(answer => answer === undefined)) {
+    alert("5問すべてに答えてね！");
+    return;
+  }
+
+  let score = 0;
+
+  quizData.forEach((quiz, index) => {
+    if (selectedAnswers[index] === quiz.answer) {
+      score++;
+    }
+  });
+
+  document.getElementById("quizScore").textContent =
+    score + " / " + quizData.length + " 問正解！";
+
+  let message = "";
+
+  if (score === 5) {
+    message = "全問正解！二人のことをよく知ってくれてありがとう！";
+  } else if (score >= 3) {
+    message = "おしい！二人のことをもっと知ってもらえたかな？";
+  } else {
+    message = "挑戦してくれてありがとう！もしかして鼻セレ部や切りか部を選びたくなったのかな？";
+  }
+
+  document.getElementById("quizMessage").textContent = message;
+  document.getElementById("quizResult").style.display = "block";
+
+  document.getElementById("quizResult").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+
+function resetQuiz() {
+  document.getElementById("quizResult").style.display = "none";
+  createQuiz();
+}
+
+</script>
+
+</body>
+</html>

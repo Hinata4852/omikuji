@@ -1,0 +1,345 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+JP:wght@400;500;600&display=swap');
+
+:root {
+  --ivory: #f8f5ef;
+  --beige: #e9e0d3;
+  --brown: #655044;
+  --dark-brown: #3f3028;
+  --gold: #b59a70;
+  --white: #fffdf9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--dark-brown);
+  font-family: "Noto Serif JP", serif;
+  line-height: 1.9;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ヘッダー */
+header {
+  padding: 18px 20px;
+  text-align: center;
+  border-bottom: 1px solid #e5ddd1;
+  background: var(--ivory);
+}
+
+.header-logo {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 23px;
+  letter-spacing: 4px;
+  color: var(--brown);
+}
+
+/* メイン写真 */
+.hero {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  max-height: 650px;
+  overflow: hidden;
+  background: #eee9e2;
+}
+
+.hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 55%,
+    rgba(45, 32, 24, 0.48)
+  );
+  pointer-events: none;
+}
+
+.hero-content {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 35px;
+  text-align: center;
+  color: white;
+  padding: 20px;
+}
+
+.hero-small {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 17px;
+  letter-spacing: 5px;
+}
+
+.hero h1 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(43px, 8vw, 76px);
+  font-weight: 400;
+  letter-spacing: 5px;
+  line-height: 1.2;
+  margin: 12px 0;
+}
+
+.hero-subtitle {
+  font-size: 13px;
+  letter-spacing: 3px;
+}
+
+/* イントロ */
+.intro {
+  max-width: 720px;
+  margin: 75px auto 65px;
+  padding: 0 25px;
+  text-align: center;
+}
+
+.section-en {
+  font-family: "Cormorant Garamond", serif;
+  color: var(--gold);
+  font-size: 19px;
+  letter-spacing: 3px;
+}
+
+.intro h2 {
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  margin: 10px 0 20px;
+}
+
+.intro p {
+  font-size: 14px;
+  color: #77695e;
+}
+
+/* コンテンツ */
+.content {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 0 22px 90px;
+}
+
+.section {
+  background: var(--white);
+  padding: 48px 45px;
+  margin-bottom: 35px;
+  border: 1px solid #e8dfd2;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(75, 55, 40, 0.04);
+}
+
+.section-number {
+  font-family: "Cormorant Garamond", serif;
+  color: var(--gold);
+  font-size: 15px;
+  letter-spacing: 3px;
+}
+
+.section h2 {
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  margin: 5px 0 10px;
+}
+
+.section-description {
+  color: #82766b;
+  font-size: 13px;
+  margin-bottom: 30px;
+}
+
+/* ボタン */
+.main-button {
+  display: inline-block;
+  min-width: 220px;
+  padding: 13px 30px;
+  border: 1px solid var(--brown);
+  background: var(--brown);
+  color: white;
+  font-size: 14px;
+  letter-spacing: 2px;
+  transition: 0.25s;
+}
+
+.main-button:hover {
+  background: var(--dark-brown);
+}
+
+/* おみくじ結果 */
+.fortune-result {
+  display: none;
+  margin: 30px auto 0;
+  padding: 28px 15px;
+  max-width: 430px;
+  background: #f6f1e9;
+  border: 1px solid #d9c9b5;
+}
+
+.fortune-label {
+  font-family: "Cormorant Garamond", serif;
+  color: var(--gold);
+  letter-spacing: 3px;
+}
+
+.fortune-name {
+  font-size: 36px;
+  color: var(--brown);
+  margin: 5px 0;
+}
+
+.fortune-message {
+  font-size: 14px;
+  color: #716256;
+}
+
+/* クイズ */
+.quiz-question {
+  text-align: left;
+  padding: 22px 0;
+  border-bottom: 1px solid #e9e1d7;
+}
+
+.quiz-question:last-child {
+  border-bottom: none;
+}
+
+.question-number {
+  font-family: "Cormorant Garamond", serif;
+  color: var(--gold);
+  font-size: 16px;
+  letter-spacing: 2px;
+}
+
+.question-text {
+  font-size: 15px;
+  font-weight: 500;
+  margin: 5px 0 15px;
+}
+
+.choice {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+  padding: 12px 15px;
+  border: 1px solid #ded4c7;
+  background: #fffdf9;
+  color: var(--brown);
+  text-align: left;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+.choice:hover {
+  background: #f1e9dd;
+}
+
+.choice.selected {
+  background: var(--brown);
+  color: white;
+  border-color: var(--brown);
+}
+
+.quiz-submit {
+  margin-top: 25px;
+}
+
+.quiz-result {
+  display: none;
+  margin-top: 25px;
+  padding: 25px;
+  background: #f6f1e9;
+  border: 1px solid #d9c9b5;
+}
+
+.quiz-result h3 {
+  color: var(--brown);
+  font-size: 23px;
+  font-weight: 500;
+}
+
+.quiz-result p {
+  font-size: 14px;
+}
+
+/* フッター */
+footer {
+  background: #e9e0d3;
+  padding: 45px 20px;
+  text-align: center;
+  color: var(--brown);
+}
+
+.footer-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 28px;
+  letter-spacing: 4px;
+}
+
+footer p {
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+/* スマホ対応 */
+@media (max-width: 600px) {
+  .hero {
+    aspect-ratio: 3 / 2;
+    max-height: 480px;
+  }
+
+  .hero-content {
+    bottom: 15px;
+  }
+
+  .hero h1 {
+    font-size: 42px;
+  }
+
+  .hero-small {
+    font-size: 12px;
+    letter-spacing: 3px;
+  }
+
+  .hero-subtitle {
+    font-size: 10px;
+  }
+
+  .intro {
+    margin: 55px auto 45px;
+  }
+
+  .section {
+    padding: 35px 20px;
+  }
+
+  .section h2 {
+    font-size: 20px;
+  }
+
+  .content {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+}
